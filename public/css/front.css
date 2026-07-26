@@ -224,8 +224,6 @@
     .aap-choices { flex-direction: column; }
     .aap-summary-list { flex-direction: column; }
     .aap-summary-list .aap-total { border-left: none; padding-left: 0; }
-    .aap-table th:last-child,
-    .aap-table td:last-child { display: none; }
 }
 
 /* 名前列の最小幅 */
