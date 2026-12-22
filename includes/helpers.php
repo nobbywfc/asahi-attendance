@@ -70,3 +70,21 @@ function aap_count_by_choice( $responses, $choices ) {
 function aap_generate_token() {
     return bin2hex( random_bytes( 16 ) );
 }
+
+/**
+ * 掲示板メッセージ取得（親: 新しい順 / 返信: 古い順）
+ * 戻り値: [ 'top' => [...], 'replies' => [ parent_id => [...] ] ]
+ */
+function aap_get_messages( $event_id ) {
+    global $wpdb;
+    $rows = $wpdb->get_results( $wpdb->prepare(
+        "SELECT * FROM {$wpdb->prefix}aap_messages WHERE event_id = %d ORDER BY created_at ASC, id ASC",
+        $event_id
+    ) );
+    $top = []; $replies = [];
+    foreach ( $rows as $m ) {
+        if ( intval( $m->parent_id ) === 0 ) $top[] = $m;
+        else $replies[ intval( $m->parent_id ) ][] = $m;
+    }
+    return [ 'top' => array_reverse( $top ), 'replies' => $replies ];
+}

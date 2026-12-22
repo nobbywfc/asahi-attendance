@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 // ─── ショートコード登録 ────────────────────────────────────────────────────────
 add_shortcode( 'aap_event', 'aap_event_shortcode' );
 function aap_event_shortcode( $atts ) {
-    $atts = shortcode_atts( [ 'id' => 0 ], $atts, 'aap_event' );
+    $atts = shortcode_atts( [ 'id' => 0, 'board' => '1' ], $atts, 'aap_event' );
     $event_id = intval( $atts['id'] );
     if ( ! $event_id ) return '<p class="aap-error">イベントIDを指定してください。</p>';
 
@@ -158,6 +158,9 @@ function aap_event_shortcode( $atts ) {
             </div>
             <?php endif; ?>
         </div>
+
+        <!-- ─── 掲示板 ─── -->
+        <?php if ( $atts['board'] !== '0' ) aap_render_board( $event_id ); ?>
 
     </div><!-- .aap-wrap -->
     <?php

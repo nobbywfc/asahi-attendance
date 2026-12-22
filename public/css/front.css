@@ -232,3 +232,97 @@
     min-width: 80px;
     white-space: nowrap;
 }
+
+/* ─── 掲示板 ─── */
+.aap-board {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.aap-board > h3 {
+    margin: 0 0 16px;
+    font-size: 1.1em;
+    color: #1f2937;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px;
+}
+.aap-board-form { margin-bottom: 20px; }
+.aap-board-form textarea { width: 100%; box-sizing: border-box; }
+.aap-board-msg { margin-top: 10px; padding: 8px 12px; border-radius: 6px; font-size: .92em; }
+.aap-board-msg.success { background: #d1fae5; color: #065f46; }
+.aap-board-msg.error   { background: #fee2e2; color: #991b1b; }
+.aap-board-empty { color: #6b7280; }
+
+.aap-msg-list, .aap-reply-list { list-style: none; margin: 0; padding: 0; }
+.aap-msg-list > .aap-msg {
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #3b82f6;
+    border-radius: 6px;
+}
+.aap-msg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.aap-msg-name { font-weight: 700; color: #1f2937; }
+.aap-msg-date { color: #9ca3af; font-size: .82em; }
+.aap-msg-text { color: #374151; line-height: 1.7; word-break: break-word; }
+.aap-msg-del { font-size: .82em; color: #ef4444; text-decoration: none; margin-left: auto; }
+
+.aap-reply-list { margin: 10px 0 0 18px; }
+.aap-reply-list > .aap-reply {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-left: 3px solid #10b981;
+    border-radius: 6px;
+}
+.aap-reply-box { margin: 10px 0 0 18px; }
+.aap-reply-box summary { cursor: pointer; color: #3b82f6; font-size: .9em; }
+.aap-reply-box .aap-board-form { margin: 10px 0 0; }
+
+@media (max-width: 600px) {
+    .aap-board { padding: 14px; }
+    .aap-reply-list, .aap-reply-box { margin-left: 8px; }
+}
+
+/* Cocoonテーマの見出し・リスト装飾を打ち消す */
+.aap-board > h3 {
+    background: none !important;
+    border: none !important;
+    border-bottom: 2px solid #e5e7eb !important;
+    padding: 0 0 8px !important;
+}
+.aap-board ul.aap-msg-list,
+.aap-board ul.aap-reply-list {
+    padding-left: 0 !important;
+    list-style: none !important;
+}
+.aap-board ul.aap-msg-list { margin-left: 0 !important; }
+.aap-board ul.aap-reply-list { margin-left: 18px !important; }
+@media (max-width: 600px) {
+    .aap-board ul.aap-reply-list { margin-left: 8px !important; }
+}
+
+/* ─── 出欠確認の新着（サイドバー用）─── */
+.aap-recent ul.aap-recent-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.aap-recent ul.aap-recent-list > li {
+    list-style: none !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+    line-height: 1.5;
+}
+.aap-recent ul.aap-recent-list > li::before { content: none !important; }
+.aap-recent-date {
+    display: block;
+    color: #9ca3af;
+    font-size: .82em;
+}
+.aap-recent-empty { color: #6b7280; margin: 0; }

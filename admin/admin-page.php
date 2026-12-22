@@ -40,6 +40,7 @@ function aap_admin_events_page() {
         check_admin_referer( 'aap_delete_event' );
         $eid = intval( $_GET['event_id'] );
         $wpdb->delete( "{$wpdb->prefix}aap_responses", [ 'event_id' => $eid ] );
+        $wpdb->delete( "{$wpdb->prefix}aap_messages",  [ 'event_id' => $eid ] );
         $wpdb->delete( "{$wpdb->prefix}aap_events",   [ 'id' => $eid ] );
         echo '<div class="notice notice-success"><p>イベントを削除しました。</p></div>';
     }
@@ -213,8 +214,18 @@ function aap_admin_responses_page() {
         echo '<div class="notice notice-success"><p>回答を削除しました。</p></div>';
     }
 
+    // 掲示板メッセージ削除（返信も一緒に削除）
+    if ( isset( $_GET['del_msg'] ) ) {
+        check_admin_referer( 'aap_del_msg' );
+        $mid = intval( $_GET['del_msg'] );
+        $wpdb->delete( "{$wpdb->prefix}aap_messages", [ 'parent_id' => $mid, 'event_id' => $event_id ] );
+        $wpdb->delete( "{$wpdb->prefix}aap_messages", [ 'id' => $mid, 'event_id' => $event_id ] );
+        echo '<div class="notice notice-success"><p>掲示板のメッセージを削除しました。</p></div>';
+    }
+
     $responses = aap_get_responses( $event_id );
     $counts    = aap_count_by_choice( $responses, $ev->choices );
+    $board     = aap_get_messages( $event_id );
     ?>
     <div class="wrap aap-admin">
         <h1>回答管理 — <?php echo esc_html( $ev->title ); ?></h1>
@@ -246,6 +257,37 @@ function aap_admin_responses_page() {
                             admin_url("admin.php?page=aap-event-responses&event_id={$event_id}&del_resp={$r->id}"),
                             'aap_del_resp'
                         ); ?>" onclick="return confirm('削除しますか？')" style="color:red">削除</a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        <?php endif; ?>
+
+        <h2>掲示板</h2>
+        <?php
+        $all_msgs = [];
+        foreach ( $board['top'] as $t ) {
+            $all_msgs[] = $t;
+            foreach ( $board['replies'][ intval($t->id) ] ?? [] as $rp ) $all_msgs[] = $rp;
+        }
+        if ( empty( $all_msgs ) ) : ?>
+            <p>掲示板への投稿はありません。</p>
+        <?php else : ?>
+        <table class="wp-list-table widefat fixed striped">
+            <thead><tr><th style="width:90px">種別</th><th style="width:140px">名前</th><th>内容</th><th style="width:110px">投稿日時</th><th style="width:60px">操作</th></tr></thead>
+            <tbody>
+            <?php foreach ( $all_msgs as $m ) : ?>
+                <tr>
+                    <td><?php echo intval($m->parent_id) ? '↳ 返信' : '投稿'; ?></td>
+                    <td><?php echo esc_html($m->name); ?></td>
+                    <td><?php echo nl2br( esc_html($m->body) ); ?></td>
+                    <td><?php echo esc_html( date('m/d H:i', strtotime($m->created_at)) ); ?></td>
+                    <td>
+                        <a href="<?php echo wp_nonce_url(
+                            admin_url("admin.php?page=aap-event-responses&event_id={$event_id}&del_msg={$m->id}"),
+                            'aap_del_msg'
+                        ); ?>" onclick="return confirm('削除しますか？（返信も一緒に削除されます）')" style="color:red">削除</a>
                     </td>
                 </tr>
             <?php endforeach; ?>
