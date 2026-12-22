@@ -97,6 +97,8 @@ asahi-attendance/
 │   └── admin.css             管理画面スタイル
 └── public/
     ├── shortcode.php         ショートコード + Ajax ハンドラ
+    ├── board.php             イベント別の掲示板
+    ├── recent.php            出欠確認の新着（[aap_board_recent]）
     ├── css/front.css         フロントエンドスタイル
     └── js/front.js           フロントエンドJS（送信・ソート）
 ```
@@ -108,3 +110,9 @@ asahi-attendance/
 - WordPress 5.8 以上
 - PHP 7.4 以上
 - MySQL 5.7 以上 / MariaDB 10.3 以上
+
+---
+
+## 開発について
+
+このプラグインの開発には、Claude（Anthropic の AI）を利用しています。
